@@ -1,0 +1,13 @@
+[Unit]
+Description=DJI Goggles to HDMI (web UI)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/dji/dji_web.py
+Restart=always
+RestartSec=2
+SupplementaryGroups=video render
+
+[Install]
+WantedBy=multi-user.target

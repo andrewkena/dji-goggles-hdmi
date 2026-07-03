@@ -1,0 +1,14 @@
+[Unit]
+Description=DJI Goggles USB liveview to HDMI
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/dji/dji_hdmi.py --gst
+Restart=always
+RestartSec=2
+# GStreamer kmssink рисует прямо в DRM/KMS — нужен доступ к видеокарте
+SupplementaryGroups=video render
+
+[Install]
+WantedBy=multi-user.target
